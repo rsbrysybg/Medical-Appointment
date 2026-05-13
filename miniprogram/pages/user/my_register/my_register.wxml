@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="card">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">我的挂号单</view>
+
+    <view wx:if="{{list.length === 0}}" class="text-muted">暂无挂号记录</view>
+
+    <view wx:else>
+      <view
+        wx:for="{{list}}"
+        wx:key="_id"
+        style="padding: 18rpx; border-radius: 14rpx; background:#f6ffed; margin-bottom: 16rpx;"
+      >
+        <view style="display:flex; justify-content:space-between; align-items:center;">
+          <view style="font-weight: 600;">{{item.deptName}} · {{item.doctorName}}</view>
+          <view style="color: {{item._statusColor}};">{{item._statusText}}</view>
+        </view>
+
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">{{item.date}} · {{item.timeRange}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">就诊人：{{item.patientName}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">排队号：{{item.queueNum}}</view>
+
+        <view wx:if="{{item._displayStatus === 0}}" style="display:flex; justify-content:flex-end; margin-top: 12rpx;">
+          <button
+            size="mini"
+            data-id="{{item._id}}"
+            data-status="{{item._displayStatus}}"
+            bindtap="onCancel"
+          >取消</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

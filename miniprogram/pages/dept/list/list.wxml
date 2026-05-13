@@ -1,0 +1,34 @@
+<view class="container">
+  <view class="card">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">全部科室</view>
+
+    <view style="margin-bottom: 16rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">搜索科室</view>
+      <view style="display:flex; gap: 16rpx; align-items:center;">
+        <input
+          value="{{keyword}}"
+          placeholder="输入科室名称/简介/位置"
+          bindinput="onKeywordInput"
+          style="flex:1; background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;"
+        />
+        <button size="mini" bindtap="onClearKeyword" disabled="{{!keyword}}">清除</button>
+      </view>
+    </view>
+
+    <view wx:if="{{filteredList.length === 0}}" class="text-muted">暂无科室数据</view>
+
+    <view wx:else>
+      <view
+        wx:for="{{filteredList}}"
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="onTapDept"
+        style="padding: 20rpx; border-radius: 14rpx; background:#f6ffed; margin-bottom: 16rpx;"
+      >
+        <view style="font-weight: 600;">{{item.deptName}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.desc}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.location}}</view>
+      </view>
+    </view>
+  </view>
+</view>

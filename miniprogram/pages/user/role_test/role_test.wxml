@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; font-size: 34rpx; margin-bottom: 12rpx;">切换身份（测试用）</view>
+    <view class="text-muted">仅用于本地演示，不建议线上开放</view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view class="text-muted" style="font-size: 24rpx; margin-bottom: 10rpx;">当前身份：{{role}}</view>
+    <view class="text-muted" style="font-size: 24rpx;">绑定医生：{{doctorName}}</view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">选择身份</view>
+    <view style="display:flex; gap: 16rpx; flex-wrap:wrap;">
+      <button size="mini" class="btn-primary" data-role="user" bindtap="onSetRole">用户</button>
+      <button size="mini" data-role="doctor" bindtap="onSetRole">医生</button>
+      <button size="mini" data-role="admin" bindtap="onSetRole">管理员</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{role === 'doctor'}}" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">绑定医生（医生身份需要）</view>
+
+    <picker mode="selector" range="{{doctorList}}" range-key="name" bindchange="onPickDoctor">
+      <view style="background:#f6ffed; border-radius: 12rpx; padding: 18rpx;">
+        <view wx:if="{{selectedDoctorIndex < 0}}" class="text-muted">请选择医生</view>
+        <view wx:else>{{doctorList[selectedDoctorIndex].name}} · {{doctorList[selectedDoctorIndex].title}}</view>
+      </view>
+    </picker>
+
+    <button class="btn-primary" style="margin-top: 16rpx;" loading="{{saving}}" disabled="{{saving}}" bindtap="onBindDoctor">保存绑定</button>
+  </view>
+
+  <view class="card">
+    <button loading="{{refreshing}}" disabled="{{refreshing}}" bindtap="loadMe">刷新我的信息</button>
+  </view>
+</view>

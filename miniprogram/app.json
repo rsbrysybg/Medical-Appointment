@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/dept/list/list",
+    "pages/dept/doctor_list/doctor_list",
+    "pages/booking/calendar/calendar",
+    "pages/booking/confirm/confirm",
+    "pages/user/home/home",
+    "pages/user/my_register/my_register",
+    "pages/user/patient_mgr/patient_mgr",
+    "pages/doctor/today/today",
+    "pages/admin/appointments/appointments",
+    "pages/admin/notice_list/notice_list",
+    "pages/admin/notice_edit/notice_edit",
+    "pages/admin/dept_home/dept_home",
+    "pages/admin/dept_list/dept_list",
+    "pages/admin/dept_edit/dept_edit",
+    "pages/admin/doctor_home/doctor_home",
+    "pages/admin/doctor_list/doctor_list",
+    "pages/admin/doctor_edit/doctor_edit",
+    "pages/admin/schedule_home/schedule_home",
+    "pages/admin/schedule_list/schedule_list",
+    "pages/admin/schedule_edit/schedule_edit",
+    "pages/user/role_test/role_test"
+  ],
+  "window": {
+    "navigationBarTitleText": "Medical Appointment",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#f7f8fa"
+  },
+  "style": "v2",
+  "tabBar": {
+    "custom": true,
+    "color": "#666666",
+    "selectedColor": "#52c41a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/user/home/home",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <view style="font-weight: 600;">公告列表</view>
+      <button size="mini" class="btn-primary" bindtap="toCreate">新增</button>
+    </view>
+    <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">可设置排序、启用/停用，首页仅展示启用公告</view>
+  </view>
+
+  <view class="card">
+    <view wx:if="{{loading}}" class="text-muted">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="text-muted">暂无公告</view>
+
+    <view wx:else>
+      <view wx:for="{{list}}" wx:key="_id" style="padding: 18rpx; border-radius: 14rpx; background: var(--bg-soft); margin-bottom: 16rpx;">
+        <view style="display:flex; justify-content:space-between; align-items:flex-start; gap: 16rpx;">
+          <view style="flex: 1;">
+            <view style="font-weight: 600;">{{item.title}}</view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">排序：{{item.sort || 0}} · 状态：{{item.enabled ? '启用' : '停用'}}</view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.content}}</view>
+          </view>
+          <view style="display:flex; flex-direction:column; gap: 12rpx;">
+            <button size="mini" data-id="{{item._id}}" bindtap="toEdit">编辑</button>
+            <button size="mini" data-id="{{item._id}}" bindtap="onToggle">{{item.enabled ? '停用' : '启用'}}</button>
+            <button size="mini" data-id="{{item._id}}" bindtap="onDelete">删除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

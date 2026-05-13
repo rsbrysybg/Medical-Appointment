@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; font-size: 34rpx; margin-bottom: 12rpx;">今日预约</view>
+    <view class="text-muted">仅展示已绑定医生的预约</view>
+  </view>
+
+  <view class="card">
+    <view wx:if="{{!boundDoctorId}}" class="text-muted">未绑定医生，请到“我的-切换身份(测试)”绑定</view>
+
+    <view wx:elif="{{loading}}" class="text-muted">加载中...</view>
+
+    <view wx:elif="{{list.length === 0}}" class="text-muted">今日暂无预约</view>
+
+    <view wx:else>
+      <view
+        wx:for="{{list}}"
+        wx:key="_id"
+        style="padding: 18rpx; border-radius: 14rpx; background:#f6ffed; margin-bottom: 16rpx;"
+      >
+        <view style="display:flex; justify-content:space-between; align-items:center;">
+          <view style="font-weight: 600;">{{item.deptName}} · {{item.doctorName}}</view>
+          <view class="text-muted">{{item.timeRange}}</view>
+        </view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">就诊人：{{item.patientName}} {{item.patientPhone}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">排队号：{{item.queueNum}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">状态：{{item._statusText}}</view>
+
+        <view wx:if="{{item.status === 0}}" style="display:flex; justify-content:flex-end; gap: 16rpx; margin-top: 12rpx;">
+          <button size="mini" class="btn-primary" data-id="{{item._id}}" bindtap="onFinish">完成</button>
+          <button size="mini" data-id="{{item._id}}" bindtap="onCancel">取消</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

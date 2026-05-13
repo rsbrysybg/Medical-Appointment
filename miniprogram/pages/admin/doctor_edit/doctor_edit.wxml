@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="card">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">{{id ? '编辑医生' : '新增医生'}}</view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">所属科室</view>
+      <picker mode="selector" range="{{deptList}}" range-key="deptName" bindchange="onPickDept" disabled="{{loading}}">
+        <view style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;">
+          <view wx:if="{{selectedDeptIndex < 0}}" class="text-muted">请选择科室</view>
+          <view wx:else>{{deptList[selectedDeptIndex].deptName}}</view>
+        </view>
+      </picker>
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">医生姓名</view>
+      <input value="{{form.name}}" placeholder="如：张医生" bindinput="onInput" data-k="name" disabled="{{loading}}" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">医生图片</view>
+      <view style="display:flex; gap: 16rpx; align-items:center;">
+        <button size="mini" bindtap="onPickAvatar" disabled="{{loading}}">选择图片</button>
+        <button size="mini" wx:if="{{form.avatar}}" bindtap="onClearAvatar" disabled="{{loading}}">清除</button>
+      </view>
+      <image wx:if="{{form.avatar}}" src="{{form.avatar}}" mode="aspectFill" style="width: 100%; height: 280rpx; border-radius: 14rpx; margin-top: 12rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">职称</view>
+      <input value="{{form.title}}" placeholder="如：主任医师" bindinput="onInput" data-k="title" disabled="{{loading}}" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">擅长</view>
+      <input value="{{form.specialty}}" placeholder="医生擅长" bindinput="onInput" data-k="specialty" disabled="{{loading}}" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 16rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">挂号费</view>
+      <input value="{{form.price}}" placeholder="如：20" type="number" bindinput="onInput" data-k="price" disabled="{{loading}}" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="display:flex; gap: 16rpx;">
+      <button class="btn-primary" loading="{{saving}}" disabled="{{saving || loading}}" bindtap="onSave" style="flex: 1;">保存</button>
+      <button disabled="{{saving || loading}}" bindtap="onBack" style="flex: 1;">返回</button>
+    </view>
+  </view>
+</view>

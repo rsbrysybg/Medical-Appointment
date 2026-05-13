@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;" wx:if="{{doctor && schedule}}">
+    <view style="font-weight: 600; font-size: 32rpx;">{{doctor.name}}</view>
+    <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;" wx:if="{{dept}}">{{dept.deptName}}</view>
+    <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{schedule.date}} · {{schedule.timeRange}}</view>
+    <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">余号 {{schedule.remainder}} / 总号源 {{schedule.totalQuota}}</view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12rpx;">
+      <view style="font-weight: 600;">选择就诊人</view>
+      <view class="text-muted" bindtap="toPatientMgr">管理</view>
+    </view>
+
+    <view wx:if="{{patients.length > 0}}" style="margin-bottom: 14rpx;">
+      <picker mode="selector" range="{{patients}}" range-key="name" value="{{selectedPatientIndex}}" bindchange="onChangePatient">
+        <view style="padding: 18rpx; border-radius: 12rpx; background:#f6ffed;">
+          {{patients[selectedPatientIndex].name}} {{patients[selectedPatientIndex].phone}}
+        </view>
+      </picker>
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">姓名</view>
+      <input value="{{patientName}}" placeholder="请输入就诊人姓名" bindinput="onNameInput" style="background:#f6ffed; border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view>
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">手机号（可选）</view>
+      <input value="{{patientPhone}}" placeholder="请输入手机号" bindinput="onPhoneInput" style="background:#f6ffed; border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+  </view>
+
+  <button class="btn-primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">确认挂号</button>
+</view>

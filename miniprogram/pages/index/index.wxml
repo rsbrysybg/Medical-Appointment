@@ -1,0 +1,92 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;" wx:if="{{role === 'user' && notices.length > 0}}">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">医院公告</view>
+    <swiper indicator-dots="true" autoplay="true" interval="4000" duration="400" circular="true" style="height: 160rpx;">
+      <swiper-item wx:for="{{notices}}" wx:key="_id">
+        <view
+          data-id="{{item._id}}"
+          bindtap="onTapNotice"
+          style="height: 160rpx; border-radius: 14rpx; background: var(--bg-soft); padding: 18rpx; box-sizing:border-box;"
+        >
+          <view style="font-weight: 600;" class="line1">{{item.title}}</view>
+          <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;" class="line2">{{item.content}}</view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;" wx:if="{{role === 'user'}}">
+    <view style="font-weight: 600; font-size: 34rpx; margin-bottom: 12rpx;">在线挂号</view>
+    <view class="text-muted" style="margin-bottom: 18rpx;">搜索医生或按科室查找</view>
+
+    <view style="display:flex; gap: 16rpx;">
+      <input
+        value="{{keyword}}"
+        placeholder="输入医生姓名"
+        bindinput="onKeywordInput"
+        style="flex: 1; background:#f6ffed; border-radius: 12rpx; padding: 18rpx;"
+      />
+      <button class="btn-primary" loading="{{searching}}" bindtap="onSearch" style="width: 180rpx;">搜索</button>
+    </view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;" wx:if="{{role === 'user'}}">
+    <view style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 12rpx;">
+      <view style="font-weight: 600;">热门科室</view>
+      <view class="text-muted" bindtap="toDeptList">全部科室</view>
+    </view>
+
+    <view wx:if="{{deptList.length === 0}}" class="text-muted">暂无科室数据</view>
+
+    <view style="display:flex; flex-wrap:wrap; gap: 16rpx;" wx:else>
+      <view
+        wx:for="{{deptList}}"
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="onTapDept"
+        style="width: 320rpx; padding: 18rpx; border-radius: 14rpx; background:#f6ffed;"
+      >
+        <view style="font-weight: 600;">{{item.deptName}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.location}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{role === 'user' && doctorList.length > 0}}">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">搜索结果</view>
+    <view
+      wx:for="{{doctorList}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="onTapDoctor"
+      style="padding: 18rpx; border-radius: 14rpx; background:#f6ffed; margin-bottom: 16rpx;"
+    >
+      <view style="display:flex; justify-content:space-between;">
+        <view>
+          <view style="font-weight: 600;">{{item.name}}</view>
+          <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.title}} · 挂号费 {{item.price}} 元</view>
+        </view>
+        <view class="text-muted" style="align-self:center;">去挂号</view>
+      </view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">{{item.specialty}}</view>
+    </view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;" wx:if="{{role === 'doctor'}}">
+    <view style="font-weight: 600; font-size: 34rpx; margin-bottom: 12rpx;">医生工作台</view>
+    <view class="text-muted" style="margin-bottom: 18rpx;">查看今日预约与队列</view>
+    <button class="btn-primary" bindtap="toDoctorToday">进入今日预约</button>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;" wx:if="{{role === 'admin'}}">
+    <view style="font-weight: 600; font-size: 34rpx; margin-bottom: 12rpx;">管理员面板</view>
+    <view class="text-muted" style="margin-bottom: 18rpx;">查看预约总览</view>
+    <button class="btn-primary" bindtap="toAdminAppointments">进入预约总览</button>
+  </view>
+
+  <view class="card">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">调试入口</view>
+    <view class="text-muted" style="margin-bottom: 16rpx;">需要演示三种身份时使用</view>
+    <button bindtap="toRoleTest">切换身份(测试)</button>
+  </view>
+</view>

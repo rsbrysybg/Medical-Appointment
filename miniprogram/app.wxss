@@ -1,0 +1,31 @@
+page {
+  --primary: #52c41a;
+  --primary-weak: #73d13d;
+  --bg-soft: #f6ffed;
+  --bg-page: #fcffe6;
+
+  background: var(--bg-page);
+  color: #1f2329;
+  font-size: 28rpx;
+}
+
+.container {
+  padding: 24rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(82, 196, 26, 0.12);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 12rpx;
+}
+
+.text-muted {
+  color: #8a8f98;
+}

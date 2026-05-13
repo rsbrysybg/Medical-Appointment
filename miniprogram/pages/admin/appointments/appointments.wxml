@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; font-size: 34rpx; margin-bottom: 12rpx;">预约总览</view>
+    <view class="text-muted">展示最近订单（示例：不含复杂权限）</view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">基础数据管理</view>
+    <view style="display:flex; gap: 16rpx; flex-wrap:wrap;">
+      <button size="mini" class="btn-primary" bindtap="toDeptMgr">科室管理</button>
+      <button size="mini" class="btn-primary" bindtap="toDoctorMgr">医生管理</button>
+      <button size="mini" class="btn-primary" bindtap="toScheduleMgr">排班管理</button>
+      <button size="mini" class="btn-primary" bindtap="toNoticeList">公告管理</button>
+    </view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="display:flex; gap: 16rpx;">
+      <button size="mini" class="{{status === '' ? 'btn-primary' : ''}}" data-status="" bindtap="onFilter">全部</button>
+      <button size="mini" class="{{status === '0' ? 'btn-primary' : ''}}" data-status="0" bindtap="onFilter">待就诊</button>
+      <button size="mini" class="{{status === '1' ? 'btn-primary' : ''}}" data-status="1" bindtap="onFilter">已完成</button>
+      <button size="mini" class="{{status === '2' ? 'btn-primary' : ''}}" data-status="2" bindtap="onFilter">已取消</button>
+      <button size="mini" class="{{status === '3' ? 'btn-primary' : ''}}" data-status="3" bindtap="onFilter">已作废</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view wx:if="{{loading}}" class="text-muted">加载中...</view>
+
+    <view wx:elif="{{list.length === 0}}" class="text-muted">暂无数据</view>
+
+    <view wx:else>
+      <view
+        wx:for="{{list}}"
+        wx:key="_id"
+        style="padding: 18rpx; border-radius: 14rpx; background:#f6ffed; margin-bottom: 16rpx;"
+      >
+        <view style="display:flex; justify-content:space-between; align-items:center;">
+          <view style="font-weight: 600;">{{item.deptName}} · {{item.doctorName}}</view>
+          <view class="text-muted">{{item._displayStatusText}}</view>
+        </view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">{{item.date}} · {{item.timeRange}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">就诊人：{{item.patientName}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">医生：{{item.doctorTitle}} · 挂号费 {{item.price}} 元</view>
+      </view>
+    </view>
+  </view>
+</view>

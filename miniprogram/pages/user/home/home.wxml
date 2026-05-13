@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; font-size: 34rpx; margin-bottom: 12rpx;">个人中心</view>
+    <view class="text-muted">根据身份展示不同功能</view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">当前身份信息</view>
+    <view class="text-muted" style="font-size: 24rpx;">身份：{{role}}</view>
+    <view class="text-muted" style="font-size: 24rpx;" wx:if="{{displayOpenid}}">openid：{{displayOpenid}}</view>
+
+    <view wx:if="{{role === 'user'}}" style="margin-top: 10rpx;">
+      <view class="text-muted" style="font-size: 24rpx;">就诊人数量：{{(user && user.my_patients && user.my_patients.length) || 0}}</view>
+    </view>
+
+    <view wx:elif="{{role === 'doctor'}}" style="margin-top: 10rpx;">
+      <view wx:if="{{doctor}}">
+        <view style="font-weight: 600;">{{doctor.name}}</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{doctor.title}} · 挂号费 {{doctor.price}} 元</view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;" wx:if="{{dept}}">科室：{{dept.deptName}}</view>
+      </view>
+      <view wx:else class="text-muted" style="font-size: 24rpx;">未绑定医生</view>
+    </view>
+
+    <view wx:elif="{{role === 'admin'}}" style="margin-top: 10rpx;">
+      <view style="font-weight: 600;">管理员</view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">可进行科室/医生/排班/公告管理</view>
+    </view>
+  </view>
+
+  <view wx:if="{{role === 'user'}}">
+    <view class="card" style="margin-bottom: 20rpx;" bindtap="toMyRegister">
+      <view style="font-weight: 600;">我的挂号</view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">查看排队号、状态、取消预约</view>
+    </view>
+
+    <view class="card" style="margin-bottom: 20rpx;" bindtap="toPatientMgr">
+      <view style="font-weight: 600;">就诊人管理</view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">添加/删除常用就诊人</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{role === 'doctor'}}">
+    <view class="card" style="margin-bottom: 20rpx;" bindtap="toDoctorToday">
+      <view style="font-weight: 600;">今日预约</view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">查看今天挂号队列</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{role === 'admin'}}">
+    <view class="card" style="margin-bottom: 20rpx;" bindtap="toAdminAppointments">
+      <view style="font-weight: 600;">预约总览</view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">查看最近挂号单</view>
+    </view>
+  </view>
+
+  <view class="card" bindtap="toRoleTest">
+    <view style="font-weight: 600;">切换身份（测试）</view>
+    <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">切换 user/doctor/admin 并绑定医生</view>
+  </view>
+</view>

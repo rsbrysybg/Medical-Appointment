@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="card">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">科室管理</view>
+    <view class="text-muted" style="margin-bottom: 18rpx;">请选择操作</view>
+
+    <view style="display:flex; gap: 16rpx;">
+      <button class="btn-primary" bindtap="toCreate" style="flex:1;">新增</button>
+      <button bindtap="toList" style="flex:1;">列表</button>
+    </view>
+  </view>
+</view>

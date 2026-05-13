@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">{{id ? '编辑公告' : '新增公告'}}</view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">标题</view>
+      <input value="{{form.title}}" placeholder="请输入公告标题" bindinput="onInput" data-k="title" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">内容</view>
+      <textarea value="{{form.content}}" placeholder="请输入公告内容" bindinput="onInput" data-k="content" auto-height="true" style="min-height: 160rpx; background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">配图（可选）</view>
+      <view style="display:flex; gap: 16rpx; align-items:center;">
+        <button size="mini" bindtap="onPickImage">选择图片</button>
+        <button size="mini" wx:if="{{form.image}}" bindtap="onClearImage">清除</button>
+      </view>
+      <image wx:if="{{form.image}}" src="{{form.image}}" mode="aspectFill" style="width: 100%; height: 280rpx; border-radius: 14rpx; margin-top: 12rpx;" />
+    </view>
+
+    <view style="display:flex; gap: 16rpx; margin-bottom: 14rpx;">
+      <view style="flex:1;">
+        <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">排序（越大越靠前）</view>
+        <input value="{{form.sort}}" type="number" placeholder="如：100" bindinput="onInput" data-k="sort" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+      </view>
+      <view style="flex:1;">
+        <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">启用</view>
+        <switch checked="{{form.enabled}}" bindchange="onToggleEnabled" color="#52c41a" />
+      </view>
+    </view>
+
+    <view style="display:flex; gap: 16rpx;">
+      <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave" style="flex: 1;">保存</button>
+      <button disabled="{{saving}}" bindtap="onBack" style="flex: 1;">返回</button>
+    </view>
+  </view>
+</view>

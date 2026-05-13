@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">{{editingId ? '编辑科室' : '新增科室'}}</view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">科室名称</view>
+      <input value="{{form.deptName}}" placeholder="如：心内科" bindinput="onInput" data-k="deptName" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">位置</view>
+      <input value="{{form.location}}" placeholder="如：门诊楼3层" bindinput="onInput" data-k="location" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 16rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">简介</view>
+      <input value="{{form.desc}}" placeholder="科室简介" bindinput="onInput" data-k="desc" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="display:flex; gap: 16rpx;">
+      <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave" style="flex: 1;">保存</button>
+      <button wx:if="{{editingId}}" disabled="{{saving}}" bindtap="onCancelEdit" style="flex: 1;">取消</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12rpx;">
+      <view style="font-weight: 600;">科室列表</view>
+      <view class="text-muted" bindtap="loadList">刷新</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="text-muted">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="text-muted">暂无数据</view>
+
+    <view wx:else>
+      <view wx:for="{{list}}" wx:key="_id" style="padding: 18rpx; border-radius: 14rpx; background: var(--bg-soft); margin-bottom: 16rpx;">
+        <view style="display:flex; justify-content:space-between; align-items:center;">
+          <view>
+            <view style="font-weight: 600;">{{item.deptName}}</view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.location}}</view>
+          </view>
+          <view style="display:flex; gap: 12rpx;">
+            <button size="mini" data-id="{{item._id}}" bindtap="onEdit">编辑</button>
+            <button size="mini" data-id="{{item._id}}" bindtap="onDelete">删除</button>
+          </view>
+        </view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+</view>

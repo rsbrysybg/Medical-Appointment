@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;" wx:if="{{dept}}">
+    <view style="font-weight: 600;">{{dept.deptName}}</view>
+    <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{dept.desc}}</view>
+    <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{dept.location}}</view>
+  </view>
+
+  <view class="card">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">医生列表</view>
+
+    <view wx:if="{{doctorList.length === 0}}" class="text-muted">暂无医生数据</view>
+
+    <view
+      wx:for="{{doctorList}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="onTapDoctor"
+      style="padding: 18rpx; border-radius: 14rpx; background:#f6ffed; margin-bottom: 16rpx;"
+    >
+      <view style="display:flex; justify-content:space-between; gap: 16rpx;">
+        <view style="display:flex; gap: 16rpx;">
+          <image
+            wx:if="{{item.avatar}}"
+            src="{{item.avatar}}"
+            mode="aspectFill"
+            style="width: 88rpx; height: 88rpx; border-radius: 16rpx; flex-shrink:0;"
+          />
+          <view>
+            <view style="font-weight: 600;">{{item.name}}</view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.title}} · 挂号费 {{item.price}} 元</view>
+          </view>
+        </view>
+        <view class="text-muted" style="align-self:center;">查看排班</view>
+      </view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">{{item.specialty}}</view>
+    </view>
+  </view>
+</view>

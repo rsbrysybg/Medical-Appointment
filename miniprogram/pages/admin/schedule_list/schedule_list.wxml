@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <view style="font-weight: 600;">排班列表</view>
+      <button size="mini" class="btn-primary" bindtap="toCreate">新增</button>
+    </view>
+
+    <view style="margin-top: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">按医生筛选</view>
+      <view style="display:flex; gap: 16rpx; align-items:center;">
+        <picker mode="selector" range="{{doctorPickerList}}" range-key="name" bindchange="onPickDoctor" style="flex:1;">
+          <view style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;">
+            <view>{{doctorPickerList[selectedDoctorIndex].name}}</view>
+          </view>
+        </picker>
+        <button size="mini" bindtap="onClearFilter" disabled="{{selectedDoctorIndex === 0}}">清除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12rpx;">
+      <view style="font-weight: 600;">数据</view>
+      <view class="text-muted" bindtap="loadList">刷新</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="text-muted">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="text-muted">暂无数据</view>
+
+    <view wx:else>
+      <view wx:for="{{list}}" wx:key="_id" style="padding: 18rpx; border-radius: 14rpx; background: var(--bg-soft); margin-bottom: 16rpx;">
+        <view style="display:flex; justify-content:space-between; align-items:center;">
+          <view>
+            <view style="font-weight: 600;">{{doctorNameById[item.doctorId]}} · {{item.timeRange}}</view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.date}} · 号源 {{item.remainder}}/{{item.totalQuota}}</view>
+          </view>
+          <view style="display:flex; gap: 12rpx;">
+            <button size="mini" data-id="{{item._id}}" bindtap="toEdit">编辑</button>
+            <button size="mini" data-id="{{item._id}}" bindtap="onDelete">删除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;" wx:if="{{doctor}}">
+    <view style="display:flex; justify-content:space-between; align-items:center; gap: 16rpx;">
+      <view style="display:flex; gap: 16rpx; align-items:center;">
+        <image
+          wx:if="{{doctor.avatar}}"
+          src="{{doctor.avatar}}"
+          mode="aspectFill"
+          style="width: 96rpx; height: 96rpx; border-radius: 18rpx; flex-shrink:0;"
+        />
+        <view>
+          <view style="font-weight: 600; font-size: 32rpx;">{{doctor.name}}</view>
+          <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{doctor.title}} · 挂号费 {{doctor.price}} 元</view>
+        </view>
+      </view>
+      <view class="text-muted" wx:if="{{dept}}">{{dept.deptName}}</view>
+    </view>
+    <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">{{doctor.specialty}}</view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">选择日期</view>
+    <scroll-view scroll-x="true" style="white-space:nowrap;">
+      <view style="display:inline-flex; gap: 16rpx;">
+        <view
+          wx:for="{{dateItems}}"
+          wx:key="*this"
+          data-date="{{item.date}}"
+          data-disabled="{{item.disabled}}"
+          bindtap="onSelectDate"
+          style="padding: 14rpx 18rpx; border-radius: 999rpx; background: {{selectedDate===item.date?'#52c41a':(item.disabled?'#f0f0f0':'#f6ffed')}}; color: {{selectedDate===item.date?'#fff':(item.disabled?'#8a8f98':'#1f2329')}}; opacity: {{item.disabled?0.7:1}};"
+        >
+          {{item.date}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="card">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">号源</view>
+
+    <view wx:if="{{daySchedules.length === 0}}" class="text-muted">该日期暂无排班</view>
+
+    <view
+      wx:for="{{daySchedules}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      data-remainder="{{item.remainder}}"
+      bindtap="onTapSchedule"
+      style="padding: 18rpx; border-radius: 14rpx; background:#f6ffed; margin-bottom: 16rpx; opacity: {{item.remainder>0?1:0.55}};"
+    >
+      <view style="display:flex; justify-content:space-between;">
+        <view style="font-weight: 600;">{{item.timeRange}}</view>
+        <view class="text-muted">余号 {{item.remainder}}</view>
+      </view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">总号源 {{item.totalQuota}}</view>
+    </view>
+  </view>
+</view>

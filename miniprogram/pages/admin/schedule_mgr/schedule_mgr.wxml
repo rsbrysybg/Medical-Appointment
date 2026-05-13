@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">{{editingId ? '编辑排班' : '新增排班'}}</view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">医生</view>
+      <picker mode="selector" range="{{doctorList}}" range-key="name" bindchange="onPickDoctor">
+        <view style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;">
+          <view wx:if="{{selectedDoctorIndex < 0}}" class="text-muted">请选择医生</view>
+          <view wx:else>{{doctorList[selectedDoctorIndex].name}} · {{doctorList[selectedDoctorIndex].title}}</view>
+        </view>
+      </picker>
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">日期</view>
+      <input value="{{form.date}}" placeholder="YYYY-MM-DD" bindinput="onInput" data-k="date" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">时段</view>
+      <picker mode="selector" range="{{timeRanges}}" bindchange="onPickTimeRange">
+        <view style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;">
+          <view>{{form.timeRange || '请选择时段'}}</view>
+        </view>
+      </picker>
+    </view>
+
+    <view style="display:flex; gap: 16rpx; margin-bottom: 16rpx;">
+      <view style="flex:1;">
+        <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">总号源</view>
+        <input value="{{form.totalQuota}}" type="number" bindinput="onInput" data-k="totalQuota" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+      </view>
+      <view style="flex:1;">
+        <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">剩余</view>
+        <input value="{{form.remainder}}" type="number" bindinput="onInput" data-k="remainder" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+      </view>
+    </view>
+
+    <view style="display:flex; gap: 16rpx;">
+      <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave" style="flex: 1;">保存</button>
+      <button wx:if="{{editingId}}" disabled="{{saving}}" bindtap="onCancelEdit" style="flex: 1;">取消</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12rpx;">
+      <view style="font-weight: 600;">排班列表</view>
+      <view class="text-muted" bindtap="loadList">刷新</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="text-muted">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="text-muted">暂无数据</view>
+
+    <view wx:else>
+      <view wx:for="{{list}}" wx:key="_id" style="padding: 18rpx; border-radius: 14rpx; background: var(--bg-soft); margin-bottom: 16rpx;">
+        <view style="display:flex; justify-content:space-between; align-items:center;">
+          <view>
+            <view style="font-weight: 600;">{{doctorNameById[item.doctorId]}} · {{item.timeRange}}</view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.date}} · 号源 {{item.remainder}}/{{item.totalQuota}}</view>
+          </view>
+          <view style="display:flex; gap: 12rpx;">
+            <button size="mini" data-id="{{item._id}}" bindtap="onEdit">编辑</button>
+            <button size="mini" data-id="{{item._id}}" bindtap="onDelete">删除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

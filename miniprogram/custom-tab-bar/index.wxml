@@ -1,0 +1,13 @@
+<view class="tab-bar" style="padding-bottom: env(safe-area-inset-bottom);">
+  <view class="tab-bar-inner">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="pagePath"
+      class="tab-item {{selected === index ? 'active' : ''}}"
+      data-path="{{item.pagePath}}"
+      bindtap="onSwitch"
+    >
+      <view class="tab-text">{{item.text}}</view>
+    </view>
+  </view>
+</view>

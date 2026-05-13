@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="card">
+    <view style="font-weight: 600; margin-bottom: 12rpx;">{{id ? '编辑科室' : '新增科室'}}</view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">科室名称</view>
+      <input value="{{form.deptName}}" placeholder="如：心内科" bindinput="onInput" data-k="deptName" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">位置</view>
+      <input value="{{form.location}}" placeholder="如：门诊楼3层" bindinput="onInput" data-k="location" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="margin-bottom: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">热门科室</view>
+      <switch checked="{{!!form.isHot}}" bindchange="onHotChange" />
+    </view>
+
+    <view style="margin-bottom: 16rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">简介</view>
+      <input value="{{form.desc}}" placeholder="科室简介" bindinput="onInput" data-k="desc" style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;" />
+    </view>
+
+    <view style="display:flex; gap: 16rpx;">
+      <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave" style="flex: 1;">保存</button>
+      <button disabled="{{saving}}" bindtap="onBack" style="flex: 1;">返回</button>
+    </view>
+  </view>
+</view>

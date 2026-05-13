@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <view style="font-weight: 600;">医生列表</view>
+      <button size="mini" class="btn-primary" bindtap="toCreate">新增</button>
+    </view>
+
+    <view style="margin-top: 14rpx;">
+      <view class="text-muted" style="font-size: 24rpx; margin-bottom: 6rpx;">按科室筛选</view>
+      <view style="display:flex; gap: 16rpx; align-items:center;">
+        <picker mode="selector" range="{{deptPickerList}}" range-key="deptName" bindchange="onPickDept" style="flex:1;">
+          <view style="background: var(--bg-soft); border-radius: 12rpx; padding: 18rpx;">
+            <view>{{deptPickerList[selectedDeptIndex].deptName}}</view>
+          </view>
+        </picker>
+        <button size="mini" bindtap="onClearFilter" disabled="{{selectedDeptIndex === 0}}">清除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12rpx;">
+      <view style="font-weight: 600;">数据</view>
+      <view class="text-muted" bindtap="loadList">刷新</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="text-muted">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="text-muted">暂无数据</view>
+
+    <view wx:else>
+      <view wx:for="{{list}}" wx:key="_id" style="padding: 18rpx; border-radius: 14rpx; background: var(--bg-soft); margin-bottom: 16rpx;">
+        <view style="display:flex; justify-content:space-between; align-items:center; gap: 16rpx;">
+          <view style="display:flex; gap: 16rpx; align-items:center;">
+            <image
+              wx:if="{{item.avatar}}"
+              src="{{item.avatar}}"
+              mode="aspectFill"
+              style="width: 84rpx; height: 84rpx; border-radius: 16rpx; flex-shrink:0;"
+            />
+            <view>
+              <view style="font-weight: 600;">{{item.name}} · {{item.title}}</view>
+              <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{deptNameById[item.deptId]}} · 挂号费 {{item.price}} 元</view>
+            </view>
+          </view>
+          <view style="display:flex; gap: 12rpx;">
+            <button size="mini" data-id="{{item._id}}" bindtap="toEdit">编辑</button>
+            <button size="mini" data-id="{{item._id}}" bindtap="onDelete">删除</button>
+          </view>
+        </view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">{{item.specialty}}</view>
+      </view>
+    </view>
+  </view>
+</view>

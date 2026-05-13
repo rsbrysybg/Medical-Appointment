@@ -1,0 +1,34 @@
+<view class="container">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <view style="font-weight: 600;">科室列表</view>
+      <button size="mini" class="btn-primary" bindtap="toCreate">新增</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12rpx;">
+      <view style="font-weight: 600;">数据</view>
+      <view class="text-muted" bindtap="loadList">刷新</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="text-muted">加载中...</view>
+    <view wx:elif="{{list.length === 0}}" class="text-muted">暂无数据</view>
+
+    <view wx:else>
+      <view wx:for="{{list}}" wx:key="_id" style="padding: 18rpx; border-radius: 14rpx; background: var(--bg-soft); margin-bottom: 16rpx;">
+        <view style="display:flex; justify-content:space-between; align-items:center;">
+          <view>
+            <view style="font-weight: 600;">{{item.deptName}}</view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.location}}</view>
+          </view>
+          <view style="display:flex; gap: 12rpx;">
+            <button size="mini" data-id="{{item._id}}" bindtap="toEdit">编辑</button>
+            <button size="mini" data-id="{{item._id}}" bindtap="onDelete">删除</button>
+          </view>
+        </view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 10rpx;">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+</view>
